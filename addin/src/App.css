@@ -99,3 +99,48 @@ button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
   border-radius: 6px;
   background: #f1f5f9;
 }
+
+.rel-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.rel-item { margin-top: 4px; color: #1e40af; }
+
+.sheet-block {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 8px;
+  margin-top: 8px;
+}
+.sheet-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.quality-row {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  color: #475569;
+  margin: 4px 0 6px;
+}
+.col-list { display: flex; flex-direction: column; gap: 4px; }
+.col-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.pill {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+}
+.pill.numeric { background: #dbeafe; color: #1d4ed8; }
+.pill.date { background: #ede9fe; color: #6d28d9; }
+.pill.mixed { background: #fef3c7; color: #b45309; }
+.pill.empty { background: #fee2e2; color: #991b1b; }

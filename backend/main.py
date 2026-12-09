@@ -1,8 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from profiler import profile_workbook
 
-app = FastAPI(title="GridPilot Backend", version="0.1.0")
+app = FastAPI(title="Tessera Backend", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -20,9 +21,25 @@ class SelectionPayload(BaseModel):
     values: list[list[object]]
 
 
+class SheetSnapshot(BaseModel):
+    name: str
+    is_empty: bool
+    address: str | None = None
+    total_rows: int = 0
+    total_columns: int = 0
+    tables: list[str] = []
+    values: list[list[object]] = []
+    formulas: list[list[object]] = []
+
+
+class WorkbookSnapshotPayload(BaseModel):
+    workbook_name: str
+    sheets: list[SheetSnapshot]
+
+
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "gridpilot-backend"}
+    return {"status": "ok", "service": "tessera-backend"}
 
 
 @app.post("/workbook/inspect-selection")
@@ -35,7 +52,6 @@ def inspect_selection(payload: SelectionPayload):
         for cell in row
         if cell is not None and str(cell).strip() != ""
     )
-
     return {
         "received": True,
         "workbook": payload.workbook_name,
@@ -46,3 +62,8 @@ def inspect_selection(payload: SelectionPayload):
         "columns": cols,
         "non_empty_cells": non_empty,
     }
+
+
+@app.post("/workbook/profile")
+def workbook_profile(payload: WorkbookSnapshotPayload):
+    return profile_workbook(payload.workbook_name, payload.sheets)

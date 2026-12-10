@@ -2,8 +2,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from profiler import profile_workbook
+from operations import PlanValidationRequest, validate_operations_plan
 
-app = FastAPI(title="Tessera Backend", version="0.2.0")
+app = FastAPI(title="Tessera Backend", version="0.3.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -67,3 +68,8 @@ def inspect_selection(payload: SelectionPayload):
 @app.post("/workbook/profile")
 def workbook_profile(payload: WorkbookSnapshotPayload):
     return profile_workbook(payload.workbook_name, payload.sheets)
+
+
+@app.post("/operations/validate")
+def validate_plan(payload: PlanValidationRequest):
+    return validate_operations_plan(payload.operations, payload.workbook_profile)
